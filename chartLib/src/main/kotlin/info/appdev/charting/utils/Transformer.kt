@@ -239,6 +239,13 @@ open class Transformer(protected var viewPortHandler: ViewPortHandler) {
         offsetMatrix.mapPoints(pts)
     }
 
+    /** Transform the first [pointCount] x/y pairs in a reusable buffer. */
+    internal fun pointValuesToPixel(pts: FloatArray, pointCount: Int) {
+        valueMatrix.mapPoints(pts, 0, pts, 0, pointCount)
+        viewPortHandler.matrixTouch.mapPoints(pts, 0, pts, 0, pointCount)
+        offsetMatrix.mapPoints(pts, 0, pts, 0, pointCount)
+    }
+
     /**
      * Transform a rectangle with all matrices.
      */

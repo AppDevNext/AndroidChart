@@ -325,7 +325,7 @@ open class LineChartRenderer(
                     firstCoordinateY == lastCoordinateY
                 ) continue
 
-                trans!!.pointValuesToPixel(lineBuffer)
+                trans!!.pointValuesToPixel(lineBuffer, numberOfFloats / 2)
 
                 if (!viewPortHandler.isInBoundsRight(firstCoordinateX)) break
 
@@ -343,7 +343,7 @@ open class LineChartRenderer(
                 // get the color that is set for this line-segment
                 paintRender.color = dataSet.getColorByIndex(j)
 
-                canvas!!.drawLines(lineBuffer, 0, pointsPerEntryPair * 2, paintRender)
+                canvas!!.drawLines(lineBuffer, 0, numberOfFloats, paintRender)
             }
         } else { // only one color per dataset
             if (lineBuffer.size < max(((entryCount) * pointsPerEntryPair).toDouble(), pointsPerEntryPair.toDouble()) * 2)
@@ -379,13 +379,11 @@ open class LineChartRenderer(
                 }
 
                 if (j > 0) {
-                    trans!!.pointValuesToPixel(lineBuffer)
-
-                    val size = (max(((xBounds.range + 1) * pointsPerEntryPair).toDouble(), pointsPerEntryPair.toDouble()) * 2).toInt()
+                    trans!!.pointValuesToPixel(lineBuffer, j / 2)
 
                     paintRender.color = dataSet.color
 
-                    canvas!!.drawLines(lineBuffer, 0, size, paintRender)
+                    canvas!!.drawLines(lineBuffer, 0, j, paintRender)
                 }
             }
         }
