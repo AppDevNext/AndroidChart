@@ -73,7 +73,8 @@ dependencies {
 
 tasks.register<Jar>("androidSourcesJar") {
     archiveClassifier.set("sources")
-    from(android.sourceSets["main"].java.srcDirs)
+    val main = project.extensions.getByType<com.android.build.api.dsl.LibraryExtension>().sourceSets["main"]
+    from(main.java.directories + main.kotlin.directories)
 }
 
 group = project.findProperty("group")?.toString() ?: "info.AppDevNext"
