@@ -8,7 +8,7 @@ buildscript {
         // in module lint:
         // val lintVersion = "32.1.1"
         classpath("com.android.tools.build:gradle:9.2.1")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 

@@ -57,11 +57,11 @@ open class BarChartRenderer(
         val barData = dataProvider.barData
         barBuffers = mutableListOf()
 
-        barData?.dataSets?.forEach {
+        for (dataSet in barData?.dataSets ?: return) {
             barBuffers.add(
                 BarBuffer(
-                    it.entryCount * 4 * (if (it.isStacked) it.stackSize else 1),
-                    barData.dataSetCount, it.isStacked
+                    dataSet.entryCount * 4 * (if (dataSet.isStacked) dataSet.stackSize else 1),
+                    barData.dataSetCount, dataSet.isStacked
                 )
             )
         }

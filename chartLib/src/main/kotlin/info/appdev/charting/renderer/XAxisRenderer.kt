@@ -354,7 +354,7 @@ open class XAxisRenderer(
         position[0] = 0f
         position[1] = 0f
 
-        limitLines.forEach { limitLine ->
+        for (limitLine in limitLines) {
             if (limitLine.isEnabled) {
                 canvas.withSave {
                     mLimitLineClippingRect.set(viewPortHandler.contentRect)
