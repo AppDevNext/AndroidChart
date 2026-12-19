@@ -132,16 +132,32 @@ open class YAxisRendererHorizontalBarChart(
         paintAxisLabels.textSize = yAxis.textSize
         paintAxisLabels.color = yAxis.textColor
 
-        val from = if (yAxis.isDrawBottomYLabelEntryEnabled) 0 else 1
-        val to = if (yAxis.isDrawTopYLabelEntryEnabled)
-            yAxis.entryCount
-        else
-            (yAxis.entryCount - 1)
+        val from: Int
+        val to: Int
+
+        if (yAxis.isShowSpecificPositions) {
+            from = 0
+            to = if (yAxis.isDrawTopYLabelEntryEnabled)
+                yAxis.specificPositions.size
+            else
+                (yAxis.specificPositions.size - 1)
+        } else {
+            from = if (yAxis.isDrawBottomYLabelEntryEnabled) 0 else 1
+            to = if (yAxis.isDrawTopYLabelEntryEnabled)
+                yAxis.entryCount
+            else
+                (yAxis.entryCount - 1)
+        }
 
         val xOffset = yAxis.labelXOffset
 
         for (i in from..<to) {
-            val text = yAxis.getFormattedLabel(i)
+            val text = if (yAxis.isShowSpecificPositions) {
+                yAxis.valueFormatter?.getFormattedValue(yAxis.specificPositions[i], yAxis)
+                    ?: yAxis.specificPositions[i].toString()
+            } else {
+                yAxis.getFormattedLabel(i)
+            }
 
             text?.let {
                 canvas.drawText(
@@ -156,19 +172,29 @@ open class YAxisRendererHorizontalBarChart(
 
     override val transformedPositions: FloatArray
         get() {
-            if (mGetTransformedPositionsBuffer.size != yAxis.entryCount * 2) {
-                mGetTransformedPositionsBuffer = FloatArray(yAxis.entryCount * 2)
+            val count = if (yAxis.isShowSpecificPositions) {
+                yAxis.specificPositions.size
+            } else {
+                yAxis.entryCount
+            }
+
+            if (mGetTransformedPositionsBuffer.size != count * 2) {
+                mGetTransformedPositionsBuffer = FloatArray(count * 2)
             }
             val positions = mGetTransformedPositionsBuffer
 
             var i = 0
             while (i < positions.size) {
                 // only fill x values, y values are not needed for x-labels
-                positions[i] = yAxis.entries[i / 2]
+                positions[i] = if (yAxis.isShowSpecificPositions) {
+                    yAxis.specificPositions[i / 2]
+                } else {
+                    yAxis.entries[i / 2]
+                }
                 i += 2
             }
 
-            transformer!!.pointValuesToPixel(positions)
+            transformer?.pointValuesToPixel(positions)
             return positions
         }
 
