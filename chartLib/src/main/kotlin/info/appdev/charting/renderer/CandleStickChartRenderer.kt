@@ -28,7 +28,7 @@ open class CandleStickChartRenderer(
     override fun drawData(canvas: Canvas) {
         val candleData = dataProvider.candleData
 
-        candleData?.dataSets?.forEach { set ->
+        for (set in candleData?.dataSets ?: return) {
             if (set.isVisible)
                 drawDataSet(canvas, set)
         }

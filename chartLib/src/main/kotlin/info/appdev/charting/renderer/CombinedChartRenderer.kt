@@ -54,33 +54,33 @@ open class CombinedChartRenderer(
     }
 
     override fun initBuffers() {
-        dataRenderers.forEach {
-            it.initBuffers()
+        for (renderer in dataRenderers) {
+            renderer.initBuffers()
         }
     }
 
     override fun drawData(canvas: Canvas) {
-        dataRenderers.forEach {
-            it.drawData(canvas)
+        for (renderer in dataRenderers) {
+            renderer.drawData(canvas)
         }
     }
 
     override fun drawValues(canvas: Canvas) {
-        dataRenderers.forEach {
-            it.drawValues(canvas)
+        for (renderer in dataRenderers) {
+            renderer.drawValues(canvas)
         }
     }
 
     override fun drawExtras(canvas: Canvas) {
-        dataRenderers.forEach {
-            it.drawExtras(canvas)
+        for (renderer in dataRenderers) {
+            renderer.drawExtras(canvas)
         }
     }
 
     override fun drawHighlighted(canvas: Canvas, indices: Array<Highlight>) {
         val chart = weakChart.get() ?: return
 
-        dataRenderers.forEach { renderer ->
+        for (renderer in dataRenderers) {
             var data: ChartData<*>? = null
 
             when (renderer) {
