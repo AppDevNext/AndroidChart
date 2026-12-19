@@ -30,7 +30,7 @@ open class BubbleChartRenderer(
     override fun drawData(canvas: Canvas) {
         val bubbleData = dataProvider.bubbleData
 
-        bubbleData?.dataSets?.forEach { set ->
+        for (set in bubbleData?.dataSets ?: return) {
             if (set.isVisible)
                 drawDataSet(canvas, set)
         }
